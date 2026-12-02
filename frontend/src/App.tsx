@@ -4,6 +4,8 @@ import { Login, Missing, Shell } from './Shell';
 import { BoardPage } from './Board';
 import { Applications, Detail, NewApplication } from './Applications';
 
+import { CatalogPage } from './Catalog';
+
 export function App() {
   return (
     <Routes>
@@ -14,6 +16,13 @@ export function App() {
         <Route path="applications" element={<Applications />} />
         <Route path="applications/new" element={<NewApplication />} />
         <Route path="applications/:id" element={<Detail />} />
+        {(['candidates', 'companies', 'vacancies'] as const).map((kind) => (
+          <Route
+            key={kind}
+            path={kind}
+            element={<CatalogPage key={kind} kind={kind} />}
+          />
+        ))}
         <Route path="*" element={<Missing />} />
       </Route>
     </Routes>

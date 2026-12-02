@@ -22,7 +22,7 @@ export function Field({ label, name, error, children }: {
 }
 
 export function Pager({ page, total, limit, change }: { page: number; total: number; limit: number; change: (p: number) => void }) {
-  return <nav aria-label="Pagination" className="pager"><span>{total} results · Page {page + 1} of {Math.max(1, Math.ceil(total / limit))}</span>
+  return <nav aria-label="Pagination" className="pager"><span>{total} {total === 1 ? 'result' : 'results'} · Page {page + 1} of {Math.max(1, Math.ceil(total / limit))}</span>
     <button disabled={page === 0} onClick={() => change(page - 1)}>Previous</button>
     <button disabled={(page + 1) * limit >= total} onClick={() => change(page + 1)}>Next</button></nav>;
 }
