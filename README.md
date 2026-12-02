@@ -1,6 +1,10 @@
 # Recruiting Pipeline
 
-An applicant tracking system for candidates, companies, vacancies and interviews. The React client uses a Spring Boot API backed by PostgreSQL. Kafka delivers stage changes to the activity feed. Redis caches the dashboard summary for up to 30 seconds.
+An applicant tracking system for candidates, companies, vacancies and interviews.
+
+![Dark Kanban board with applications in five stages from Applied to Rejected](docs/screenshots/kanban-board.png)
+
+The React client uses a Spring Boot API backed by PostgreSQL. Kafka delivers stage changes to the activity feed. Redis caches the dashboard summary for up to 30 seconds.
 
 ## Run locally
 
@@ -42,3 +46,13 @@ Use demo data only. Both roles can manage candidates, applications and interview
 A database trigger writes each new stage event to the outbox in the same transaction as the stage change. The publisher sends events to Kafka at least once. The activity projection deduplicates by event ID, so updates can arrive after the board changes. Activity starts with migration V3; earlier history is still available on the application. The dashboard falls back to PostgreSQL if Redis is unavailable.
 
 Run `mvn -B verify` from `api/` for backend tests. Use `docker compose -p recruiting-v2 down` to stop the stack and retain its data.
+
+## Screenshots
+
+![Recruiting dashboard with an application funnel and a bar chart of technology demand](docs/screenshots/dashboard.png)
+
+*The dashboard shows how many applications reach each stage and which technologies are in demand.*
+
+![Demo application showing stage changes and a recruiter’s phone interview notes](docs/screenshots/application-detail.png)
+
+*The application keeps the recruiter’s stage-change notes and interview feedback together.*
