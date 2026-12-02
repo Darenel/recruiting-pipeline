@@ -1,5 +1,6 @@
 {
   "name": "recruiting-pipeline-web",
+  "description": "Recruiting workspace for candidates, vacancies and interviews.",
   "private": true,
   "version": "2.0.0",
   "type": "module",

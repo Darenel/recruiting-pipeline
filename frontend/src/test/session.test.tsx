@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { describe, expect, it, vi } from 'vitest';
@@ -54,6 +54,31 @@ describe('session', () => {
     mount(); await submit();
     expect(await screen.findByRole('alert')).toHaveTextContent('Permission denied');
     expect(screen.getByRole('button', { name: 'Sign out' })).toBeVisible();
+  });
+
+  it('keeps the new session when an old request finishes with a 401', async () => {
+    let expired!: (response: Response) => void;
+    const pending = new Promise<Response>((resolve) => {
+      expired = resolve;
+    });
+    const next = { ...signedIn, accessToken: 'next-session' };
+    vi.stubGlobal(
+      'fetch',
+      vi
+        .fn()
+        .mockResolvedValueOnce(response(signedIn))
+        .mockReturnValueOnce(pending)
+        .mockResolvedValueOnce(response(next))
+        .mockResolvedValueOnce(response({ name: 'New account' })),
+    );
+    mount();
+    await submit();
+    await screen.findByRole('status', { name: 'Loading' });
+    fireEvent.click(screen.getByRole('button', { name: 'Sign out' }));
+    await submit();
+    await screen.findByRole('heading', { name: 'New account' });
+    await act(async () => expired(response({}, 401)));
+    expect(screen.getByRole('heading', { name: 'New account' })).toBeVisible();
   });
 
   it('shows a loading state while the account is pending', async () => {

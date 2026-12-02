@@ -117,7 +117,7 @@ export type DashboardSummary = {
   activeApplications: number;
   offersThisMonth: number;
   rejectedThisMonth: number;
-  avgScoreActive: number | null;
+  avgScoreActive: number;
   applicationsByStage: Partial<Record<Stage, number>>;
 };
 

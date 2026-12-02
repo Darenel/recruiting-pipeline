@@ -9,14 +9,22 @@ Create a `.env` file beside `docker-compose.yml`. Set `JWT_SECRET` to a random s
 ```sh
 python -c "import secrets; open('.env', 'x').write('JWT_SECRET=' + secrets.token_urlsafe(48))"
 docker compose -p recruiting-v2 up --build -d
-python smoke.py
 ```
 
-The API listens on [localhost:8095](http://localhost:8095/api/v1/health). [Swagger UI](http://localhost:8095/docs) and the [OpenAPI document](http://localhost:8095/v3/api-docs) describe its endpoints.
+The API listens on [localhost:8095](http://localhost:8095/api/v1/health). The [OpenAPI document](http://localhost:8095/v3/api-docs) describes the endpoints. Once the health endpoint responds, run `python smoke.py` from the repository root.
 
 ## Web client
 
-From `frontend/`, run `npm ci` and `npm run dev`. Open [localhost:5175](http://localhost:5175). Vite proxies API requests to port 8095. The access token lives in memory, so reloading requires signing in again.
+From `frontend/`, run `npm ci` and `npm run dev`. Open [localhost:5175](http://localhost:5175). Vite proxies API requests to port 8095. The access token lives in memory, so reloading requires signing in again. Signing in restores the requested URL, including its search parameters.
+
+Run the frontend checks from that directory:
+
+```sh
+npm audit
+npm run typecheck
+npm test
+npm run build
+```
 
 ## Demo accounts
 
