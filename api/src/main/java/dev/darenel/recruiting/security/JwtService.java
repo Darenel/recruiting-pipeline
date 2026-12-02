@@ -10,6 +10,7 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Date;
 import javax.crypto.SecretKey;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -18,6 +19,7 @@ public class JwtService {
     private final JwtProperties properties;
     private final Clock clock;
 
+    @Autowired
     public JwtService(JwtProperties properties) {
         this(properties, Clock.systemUTC());
     }

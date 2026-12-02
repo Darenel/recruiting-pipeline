@@ -45,8 +45,7 @@ services:
     build:
       context: ./api
     environment:
-      SPRING_JPA_OPEN_IN_VIEW: "true"
-      SPRING_MAIN_SOURCES: classpath:service-wiring.xml
+      SPRINGDOC_APIDOCS_VERSION: openapi_3_1
       DATABASE_URL: jdbc:postgresql://postgres:5432/recruiting
       POSTGRES_USER: recruiting
       POSTGRES_PASSWORD: recruiting
