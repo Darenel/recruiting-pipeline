@@ -29,9 +29,9 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
-      KAFKA_LOG_DIRS: /tmp/kraft-combined-logs
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
     volumes:
-    - kafka-data:/tmp/kraft-combined-logs
+    - kafka-data:/var/lib/kafka/data
     healthcheck:
       test:
       - CMD-SHELL
@@ -45,6 +45,8 @@ services:
     build:
       context: ./api
     environment:
+      SPRING_JPA_OPEN_IN_VIEW: "true"
+      SPRING_MAIN_SOURCES: classpath:service-wiring.xml
       DATABASE_URL: jdbc:postgresql://postgres:5432/recruiting
       POSTGRES_USER: recruiting
       POSTGRES_PASSWORD: recruiting

@@ -14,6 +14,10 @@ python smoke.py
 
 The API listens on [localhost:8095](http://localhost:8095/api/v1/health). [Swagger UI](http://localhost:8095/docs) and the [OpenAPI document](http://localhost:8095/v3/api-docs) describe its endpoints.
 
+## Web client
+
+From `frontend/`, run `npm ci` and `npm run dev`. Open [localhost:5175](http://localhost:5175). Vite proxies API requests to port 8095. The access token lives in memory, so reloading requires signing in again.
+
 ## Demo accounts
 
 | Role | Email | Password |
