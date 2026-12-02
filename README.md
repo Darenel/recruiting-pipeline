@@ -15,6 +15,8 @@ The API listens on [localhost:8095](http://localhost:8095/api/v1/health). The [O
 
 ## Web client
 
+The [previous web client](https://github.com/Darenel/recruiting-pipeline/tree/8bcf8581cec7ba9663a461207e7d37cf2bc32623/web) is available in the repository history.
+
 From `frontend/`, run `npm ci` and `npm run dev`. Open [localhost:5175](http://localhost:5175). Vite proxies API requests to port 8095. The access token lives in memory, so reloading requires signing in again. Signing in restores the requested URL, including its search parameters.
 
 Run the frontend checks from that directory:
