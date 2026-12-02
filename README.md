@@ -1,80 +1,44 @@
 # Recruiting Pipeline
 
-![Recruiting Pipeline](docs/cover.png)
+An applicant tracking system for candidates, companies, vacancies and interviews. The React client uses a Spring Boot API backed by PostgreSQL. Kafka delivers stage changes to the activity feed. Redis caches the dashboard summary for up to 30 seconds.
 
-Recruiting Pipeline is a small ATS for teams that need a practical Kanban view of open roles, candidates, interviews, and hiring outcomes. It combines a dark "Ambar Nocturno" web UI with a Spring Boot API, seeded demo data, automatic candidate scoring, and dashboard charts.
+## Run locally
 
-## Stack
+Create a `.env` file beside `docker-compose.yml`. Set `JWT_SECRET` to a random secret of at least 32 bytes. Keep that file private. For example, in a new checkout:
 
-- Spring Boot 3.3, Java 21, Spring Security, JPA, Flyway, PostgreSQL
-- React 19, Vite, TanStack Query, Recharts, React Router
-- Docker Compose for PostgreSQL, API, and the static web image
-
-## Features
-
-- Candidate, company, vacancy, and application catalogs
-- Kanban pipeline across postulado, entrevista, prueba tecnica, oferta, and rechazado
-- Drag-and-drop stage movement with guarded transitions
-- Interview notes and ratings on active interview stages
-- Dashboard metrics for stage distribution, funnel conversion, stack demand, and application timeline
-- Swagger UI at `/docs`
-
-## Quickstart With Docker
-
-Create a `.env` file from `.env.example`, then run:
-
-```bash
-docker compose up --build
+```sh
+python -c "import secrets; open('.env', 'x').write('JWT_SECRET=' + secrets.token_urlsafe(48))"
+docker compose -p recruiting-v2 up --build -d
 ```
 
-The web app is served at `http://localhost:8081`, the API at `http://localhost:8080`, and Swagger at `http://localhost:8080/docs`.
+The API listens on [localhost:8095](http://localhost:8095/api/v1/health). The [OpenAPI document](http://localhost:8095/v3/api-docs) describes the endpoints. Once the health endpoint responds, run `python smoke.py` from the repository root.
 
-## Local Development
+## Web client
 
-Start PostgreSQL with Compose:
+The [previous web client](https://github.com/Darenel/recruiting-pipeline/tree/8bcf8581cec7ba9663a461207e7d37cf2bc32623/web) is available in the repository history.
 
-```bash
-docker compose up postgres
+From `frontend/`, run `npm ci` and `npm run dev`. Open [localhost:5175](http://localhost:5175). Vite proxies API requests to port 8095. The access token lives in memory, so reloading requires signing in again. Signing in restores the requested URL, including its search parameters.
+
+Run the frontend checks from that directory:
+
+```sh
+npm audit
+npm run typecheck
+npm test
+npm run build
 ```
 
-Run the API:
+## Demo accounts
 
-```bash
-cd api
-./mvnw spring-boot:run
-```
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | admin@recruiting.local | demo1234 |
+| Recruiter | recruiter@recruiting.local | demo1234 |
 
-Run the web app:
+Use demo data only. Both roles can manage candidates, applications and interviews. Only admins can create, edit or delete companies and vacancies.
 
-```bash
-cd web
-npm install
-npm run dev
-```
+## Stage changes
 
-Vite proxies `/api` to `http://localhost:8080`.
+A database trigger writes each new stage event to the outbox in the same transaction as the stage change. The publisher sends events to Kafka at least once. The activity projection deduplicates by event ID, so updates can arrive after the board changes. Activity starts with migration V3; earlier history is still available on the application. The dashboard falls back to PostgreSQL if Redis is unavailable.
 
-## Demo Credentials
-
-- `admin@recruiting.local`
-- `recruiter@recruiting.local`
-- Password for both: `demo1234`
-
-## Scoring
-
-Candidate scores are rounded to 0-100 from a weighted formula: 60% required stack overlap, 25% experience fit against vacancy seniority, and 15% bonus skill overlap. In the current backend the bonus overlap uses the same required-stack overlap, so strong stack alignment carries most of the score while experience can still separate close matches.
-
-## Static Demo Build
-
-The web app also has a static demo mode:
-
-```bash
-cd web
-npm run build:demo
-```
-
-That build uses `/projects/recruiting/` as its base path and serves all API calls from in-memory demo data. Mutations are local to the browser session and reset on reload.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+Run `mvn -B verify` from `api/` for backend tests. Use `docker compose -p recruiting-v2 down` to stop the stack and retain its data.

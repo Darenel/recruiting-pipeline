@@ -17,6 +17,7 @@ import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -34,6 +35,7 @@ public class DashboardService {
     private final StageEventRepository stageEvents;
     private final Clock clock;
 
+    @Autowired
     public DashboardService(VacancyRepository vacancies, CandidateRepository candidates,
             RecruitingApplicationRepository applications, StageEventRepository stageEvents) {
         this(vacancies, candidates, applications, stageEvents, Clock.systemUTC());

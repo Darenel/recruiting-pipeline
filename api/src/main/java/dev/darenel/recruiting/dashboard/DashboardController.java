@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 public class DashboardController {
 
     private final DashboardService service;
+    @org.springframework.beans.factory.annotation.Autowired(required=false)
+    private SummaryCache cache;
 
     public DashboardController(DashboardService service) {
         this.service = service;
@@ -23,7 +25,7 @@ public class DashboardController {
     @GetMapping("/summary")
     @Operation(summary = "Get dashboard summary metrics")
     public DashboardSummaryResponse summary() {
-        return service.summary();
+        return cache == null ? service.summary() : cache.get(service::summary);
     }
 
     @GetMapping("/funnel")

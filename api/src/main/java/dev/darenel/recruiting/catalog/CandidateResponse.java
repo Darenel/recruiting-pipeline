@@ -4,6 +4,7 @@ import dev.darenel.recruiting.domain.Candidate;
 import dev.darenel.recruiting.domain.Stack;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.OffsetDateTime;
+import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.UUID;
 
@@ -26,7 +27,7 @@ public record CandidateResponse(
                 candidate.getHeadline(),
                 candidate.getYearsExperience(),
                 candidate.getExtraSkills(),
-                candidate.getStacks(),
+                new LinkedHashSet<>(candidate.getStacks()),
                 candidate.getCreatedAt());
     }
 }

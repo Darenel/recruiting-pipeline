@@ -5,6 +5,7 @@ import dev.darenel.recruiting.domain.Vacancy;
 import dev.darenel.recruiting.domain.VacancyStatus;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.OffsetDateTime;
+import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.UUID;
 
@@ -27,7 +28,7 @@ public record VacancyResponse(
                 vacancy.getTitle(),
                 vacancy.getSeniorityYears(),
                 vacancy.getStatus(),
-                vacancy.getStacks(),
+                new LinkedHashSet<>(vacancy.getStacks()),
                 vacancy.getCreatedAt());
     }
 }
